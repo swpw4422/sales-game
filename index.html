@@ -40,34 +40,36 @@ body.cam .hud,body.cam #hintTxt{text-shadow:0 1px 4px #000}
 #load{position:fixed;inset:0;background:#000d;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:19px;line-height:1.6}
 .sp{width:54px;height:54px;border:6px solid #fff4;border-top-color:#22c55e;border-radius:50%;animation:rot 1s linear infinite;margin-bottom:18px}@keyframes rot{to{transform:rotate(360deg)}}
 #pw{margin-top:10px;text-transform:none}
-#mt{position:fixed;right:10px;bottom:12px;z-index:7;width:46px;height:46px;border-radius:50%;padding:0;margin:0;font-size:22px;background:#0008;color:#fff;display:none}body.cam #mt{display:block}
-.rules{font-size:17px;line-height:1.6}.rules p{margin:8px 0}
+#mt{position:fixed;right:10px;bottom:12px;z-index:7;width:46px;height:46px;border-radius:50%;padding:0;margin:0;font-size:22px;background:#0008;color:#fff;display:none}body.cam.g #mt{display:block}
+#s3{overflow:auto}#s3 h1{font-size:clamp(20px,3.4vh,26px);margin:4px 0}.rules{font-size:clamp(13px,2.2vh,16.5px);line-height:1.42}.rules p{margin:6px 0}
 .f img{opacity:0;transition:opacity .6s}.f img.l{opacity:1}
 .f.ok::after,.f.no::after{content:"✓";position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:900;color:#fff;background:#22c55e99;text-shadow:0 2px 6px #0008}
 .f.no::after{content:"✗";background:#ef444499}
 #tb{height:8px;background:#ffffff33;border-radius:6px;overflow:hidden;margin:0 0 8px}#tbi{height:100%;width:100%;background:#22c55e;transition:width .15s linear,background .3s}
-#tm.lo{color:#f87171;animation:pl .5s infinite alternate}@keyframes pl{to{opacity:.45}}
+#tm{display:inline-block}#tm.lo{color:#f87171}#tm.pop{animation:pop .35s}@keyframes pop{0%{transform:scale(1.7)}100%{transform:scale(1)}}
 @keyframes shk{20%{transform:translateX(-5px) rotate(-2deg)}60%{transform:translateX(5px) rotate(2deg)}}.f.shk{animation:shk .12s 4}
 #chip{letter-spacing:.04em}#chip.rg{background:#22c55e;color:#06281c}#chip.rr{background:#ef4444;color:#fff}
-</style></head><body><video id="v" playsinline muted></video><canvas id="cv"></canvas><div id="find">🖐️ กำลังหามือของคุณ...</div><div id="toast"></div><div id="load"><div class="sp"></div>กรุณารอ 5–6 วินาที<br>กำลังเชื่อมต่อเซิร์ฟเวอร์<br>และกรุณากด <b>"อนุญาต"</b><br>ให้เข้าถึงกล้องในโทรศัพท์</div><button id="mt">🔊</button>
+#fl{position:fixed;inset:0;pointer-events:none;z-index:4}#fl.on{animation:fl .6s ease-out}@keyframes fl{0%{box-shadow:inset 0 0 70px 14px #ef4444cc}100%{box-shadow:inset 0 0 0 0 #ef444400}}
+.hid{display:none!important}#btns,#retry{animation:fi .5s}@keyframes fi{from{opacity:0;transform:translateY(8px)}}li.me{background:#22c55e55;font-weight:700}
+</style></head><body><video id="v" playsinline muted></video><canvas id="cv"></canvas><div id="find">🖐️ กำลังหามือของคุณ...</div><div id="toast"></div><div id="fl"></div><div id="load"><div class="sp"></div>กรุณารอ 5–6 วินาที<br>กำลังเชื่อมต่อเซิร์ฟเวอร์<br>และกรุณากด <b>"อนุญาต"</b><br>ให้เข้าถึงกล้องในโทรศัพท์</div><button id="mt">🔊</button>
 <div id="app">
 <div class="scr on" id="s0" style="justify-content:center"><h1>🎯 จับคู่ เซล – จังหวัด</h1><p class="sub">จีบนิ้วหยิบชื่อจังหวัด แล้วค้างบนเซลที่ดูแล</p>
 <div id="warn">⚠️ ตอนนี้เปิดผ่านแอปอื่น (เช่น LINE) กล้องอาจใช้ไม่ได้<br>กรุณาเปิดผ่าน <b>Chrome</b> (Android) หรือ <b>Safari</b> (iPhone) โดยกดเมนู ⋮ หรือไอคอนแชร์ แล้วเลือก "เปิดด้วยเบราว์เซอร์" หรือกดคัดลอกลิงก์ด้านล่างไปวางในเบราว์เซอร์<button id="cp">📋 คัดลอกลิงก์</button></div>
 <input id="code" placeholder="รหัสผู้เล่น" autocomplete="off"><input id="pw" type="password" placeholder="รหัสผ่าน" autocomplete="current-password"><button id="goc">📷 เริ่มเกม (เปิดกล้อง)</button><div id="err"></div></div>
 <div class="scr" id="s1"><div class="hud"><span id="sc">0</span><span id="pg"></span><span id="tm"></span></div><div id="tb"><div id="tbi"></div></div><div id="grid"></div>
 <div id="zone"><div id="chip"></div></div></div>
-<div class="scr" id="s2"><h1 id="rt"></h1><p class="sub" id="rs"></p><b>🏆 5 อันดับสูงสุด</b><ol id="bd"></ol><button id="again">เล่นอีกครั้ง</button></div>
-<div class="scr" id="s3" style="justify-content:center"><h1>📖 กติกาการเล่น</h1><div class="rules"><p>✋ ยกมือให้เห็นในกล้อง แล้ว <b>จีบนิ้วโป้งกับนิ้วชี้</b> ที่ <b>ชื่อจังหวัด</b> เพื่อหยิบ</p><p>🎯 เลื่อนไป <b>ค้างไว้บนรูปเซล</b> ที่ดูแลจังหวัดนั้น จนวงกลมสีเหลืองวิ่งครบรอบ ถือว่าตอบ (ถ้ากางนิ้วก่อนครบ จังหวัดจะเด้งกลับ)</p><p>⏱ แต่ละข้อมีเวลา <b>15 วินาที</b> หมดเวลาถือว่าตอบผิด</p><p>✅ ตอบถูก <b>+100</b> คะแนน และ <b>คิดโบนัสความเร็วทุกข้อ</b> = (15 − เวลาที่ใช้ในข้อนั้นเป็นวินาที) × 4 สูงสุดราว +50<br>❌ ตอบผิดหรือหมดเวลา <b>−50</b> คะแนน และไม่มีโอกาสแก้</p><p>🔤 ตั้งแต่ <b>ข้อ 4</b> ตัวอักษรในชื่อจังหวัดจะหายไปบางตัว ให้เดาจากสระและตัวที่เหลือ</p><p>🔀 เซลสลับตำแหน่งทุกข้อ และจะ <b>สลับอีกครั้งที่วินาทีที่ 9</b> ระวังให้ดี! รวม 10 ข้อ คะแนนเท่ากันใครเร็วกว่าอยู่สูงกว่า</p></div><button id="ok">เข้าสู่เกม</button></div>
+<div class="scr" id="s2"><h1 id="rt"></h1><p class="sub" id="rs"></p><b>🏆 5 อันดับสูงสุด</b><ol id="bd"></ol><button id="retry" class="hid">🔄 ลองบันทึกอีกครั้ง</button><div id="btns" class="hid"><button id="again">เล่นอีกครั้ง</button><button id="out" class="alt">ออกจากระบบ</button></div></div>
+<div class="scr" id="s3" style="justify-content:center"><h1>📖 กติกาการเล่น</h1><div class="rules"><p>✋ ยกมือให้เห็นในกล้อง แล้ว <b>จีบนิ้วโป้งกับนิ้วชี้</b> ที่ <b>ชื่อจังหวัด</b> เพื่อหยิบ (นครปฐมจะแสดงเฉพาะ <b>ชื่ออำเภอ</b>)</p><p>🎯 เลื่อนไป <b>ค้างไว้บนรูปเซล</b> ที่ดูแลจังหวัดนั้น จนวงกลมสีเหลืองวิ่งครบรอบ ถือว่าตอบ (กางนิ้วก่อนครบ จังหวัดจะเด้งกลับ)</p><p>⏱ ข้อละ <b>15 วินาที</b> หมดเวลาถือว่าตอบผิด 6 วินาทีสุดท้ายมีเสียงนาฬิกาเตือน</p><p>✅ ถูก <b>+100</b> บวกโบนัสความเร็ว = (15 − วินาทีที่ใช้) × 4 สูงสุดราว +50<br>❌ ผิดหรือหมดเวลา <b>−50</b> และไม่มีโอกาสแก้</p><p>🔤 ตั้งแต่ <b>ข้อ 4</b> ตัวอักษรในชื่อจังหวัดจะหายไปครึ่งหนึ่ง ให้เดาจากสระและตัวที่เหลือ</p><p>🔀 เซลสลับตำแหน่งทุกข้อ และ <b>สลับอีก 2 ครั้ง</b> เมื่อเวลาเหลือ <b>10 และ 5 วินาที</b> ระวังให้ดี! รวม 10 ข้อ คะแนนเท่ากันใครเร็วกว่าอยู่สูงกว่า</p></div><button id="ok">เข้าสู่เกม</button></div>
 </div>
 <script>
 const DEMO_S=[["พี่น้อย","กรุงเทพชั้นใน,นนทบุรี,ปทุมธานี,นครปฐม (อ.เมือง)"],["เต้ย","กรุงเทพรอบนอก,สมุทรสาคร,สมุทรปราการ"],["อาท","ชลบุรี,ระยอง,ตราด,กาญจนบุรี"],["เงาะ","เชียงใหม่,เชียงราย,ลำปาง,น่าน"],["เล็ก","พิษณุโลก,นครสวรรค์,อยุธยา"],["เอก","โคราช,ขอนแก่น,อุดรธานี"],["ศาล","อุบลราชธานี,สกลนคร,ร้อยเอ็ด"],["แดง","ภูเก็ต,กระบี่,สุราษฎร์ธานี"],["เกม","สงขลา,ตรัง,ยะลา"]];
-const DEMO={getSales:()=>DEMO_S.map(s=>({nick:s[0],prov:s[1].split(","),img:""})),login:(c,p)=>c?{code:c,nick:c,token:"x"}:null,saveScore:()=>true,getBoard:()=>[]};
+const DEMO={getSales:()=>DEMO_S.map(s=>({nick:s[0],prov:s[1].split(","),img:""})),login:(c,p)=>c?{code:c,nick:c,token:"x"}:null,saveScore:()=>({ok:1,board:[{nick:"Test",score:999}]}),getBoard:()=>[]};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
 const gs=window.google&&google.script&&google.script.run;
 const API="https://script.google.com/macros/s/AKfycby1dxK2D46C0Vu9bJMCnJkpj5wzQbJPZSqo697Z2RLmHXvlzHesECITHhoM9OQWYvdF/exec";// ถ้าโฮสต์หน้านี้นอก Apps Script ให้วาง URL เว็บแอป (ลงท้าย /exec) ในเครื่องหมายคำพูด
 const call=(fn,...a)=>new Promise((ok,no)=>{if(gs)gs.withSuccessHandler(ok).withFailureHandler(no)[fn](...a);else if(API)(fn=="login"||fn=="saveScore"?fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn,args:a})}):fetch(API+"?fn="+fn+"&args="+encodeURIComponent(JSON.stringify(a)))).then(r=>r.json()).then(ok,no);else ok(DEMO[fn](...a))});
-const show=n=>document.querySelectorAll(".scr").forEach((e,i)=>e.classList.toggle("on",i==n));
-const N=10,LIM=15,SW=9;let sales=[],me,Q,idx,score,ok,bad,t0,t1,tick,faces=[],lock=false,ALL=[],swp=0,shk=0;
+const show=n=>{document.querySelectorAll(".scr").forEach((e,i)=>e.classList.toggle("on",i==n));document.body.classList.toggle("g",n==1)};
+const N=10,LIM=15,SWT=[5,10];let sales=[],me,Q,idx,score,ok,bad,t0,t1,tick,faces=[],lock=false,ALL=[],sw=0,shk=0,lastSec=99,saved=false,lastRes={};
 function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function build(){const order=shuf(sales.map((_,i)=>i)),used=sales.map(()=>[]);Q=[];
  for(let k=0;k<N;k++){const o=order[k%order.length],pool=sales[o].prov.filter(p=>!used[o].includes(p));if(!pool.length)continue;
@@ -83,14 +85,16 @@ const shown=p=>{const m=String(p).match(/\((อ\.[^)]*)\)/);return m?m[1]:p};   
 // พยัญชนะที่ซ่อนได้: ไม่ซ่อน อ และ ย/ว ที่เป็นส่วนของสระ (ีย ัว) และไม่ซ่อน "อ." หน้าอำเภอ
 function cand(t){const r=[];for(let i=t.startsWith("อ.")?2:0;i<t.length;i++){const c=t[i],p=t[i-1];if(!CON.test(c)||c=="อ"||(c=="ว"&&p=="ั")||(c=="ย"&&p=="ี"))continue;r.push(i)}return r}
 const fits=(m,t)=>m.length==t.length&&[...m].every((a,i)=>a=="_"?CON.test(t[i]):a==t[i]);
-function mask(t,pct){const c=cand(t);if(!c.length)return t;const k=Math.max(1,Math.round(c.length*pct));let best=t,bn=1e9;
+function mask(t,pct){const c=cand(t);if(!c.length)return t;const x=c.length*pct,k=Math.max(1,Math.random()<.5?Math.floor(x):Math.ceil(x));let best=t,bn=1e9;
  for(let n=0;n<40;n++){const h=new Set(shuf(c.slice()).slice(0,k)),m=[...t].map((ch,i)=>h.has(i)?"_":ch).join(""),cnt=ALL.filter(x=>fits(m,x)).length;if(cnt<bn){bn=cnt;best=m}if(cnt<=1)break}return best}
-function next(first){if(!first)idx++;if(idx>=Q.length)return end();t1=Date.now();swp=shk=0;faces.forEach(f=>f.className="f");if(!first)shuffleFaces();
- const c=$("#chip");c.style.transform="";c.classList.remove("rg","rr");c.textContent=idx<3?Q[idx].p:mask(Q[idx].p,idx<5?.4:.5);hud();tk()}
-// ตัวนับเวลาต่อข้อ + สลับตำแหน่งที่วินาทีที่ 9 (สั่นเตือนสั้น ๆ ก่อนสลับ)
-function tk(){if(lock||!Q||idx>=Q.length)return;const el=(Date.now()-t1)/1000,left=Math.max(0,LIM-el),b=$("#tbi"),tm=$("#tm");
- b.style.width=(left/LIM*100)+"%";b.style.background=left<=5?"#ef4444":"#22c55e";tm.textContent="⏱ "+Math.ceil(left);tm.classList.toggle("lo",left<=5);
- if(!swp){if(el>=SW-.5&&!shk){shk=1;faces.forEach(f=>f.classList.add("shk"))}if(el>=SW){swp=1;faces.forEach(f=>f.classList.remove("shk"));shuffleFaces()}}
+function next(first){if(!first)idx++;if(idx>=Q.length)return end();t1=Date.now();sw=shk=0;lastSec=99;faces.forEach(f=>f.className="f");if(!first)shuffleFaces();
+ const c=$("#chip");c.style.transform="";c.classList.remove("rg","rr");c.textContent=idx<3?Q[idx].p:mask(Q[idx].p,.5);hud();tk()}
+// ตัวนับเวลาต่อข้อ: สลับตำแหน่งเมื่อเวลาเหลือ 10 และ 5 วินาที (สั่นเตือนครึ่งวินาทีก่อนสลับ) เสียงนาฬิกาเตือนเมื่อเหลือ ≤6 วินาที
+function tk(){if(lock||!Q||idx>=Q.length)return;const el=(Date.now()-t1)/1000,left=Math.max(0,LIM-el),b=$("#tbi"),tm=$("#tm"),n=Math.ceil(left);
+ b.style.width=(left/LIM*100)+"%";b.style.background=left<=5?"#ef4444":"#22c55e";tm.textContent="⏱ "+n;tm.classList.toggle("lo",left<=5);
+ if(sw<SWT.length){const t=SWT[sw];if(el>=t-.5&&!shk){shk=1;faces.forEach(f=>f.classList.add("shk"))}if(el>=t){shk=0;sw++;faces.forEach(f=>f.classList.remove("shk"));shuffleFaces()}}
+ if(n<=6&&n>=1&&n<lastSec){lastSec=n;tsnd(n);tm.classList.remove("pop");void tm.offsetWidth;tm.classList.add("pop");
+  if(n<=5){const f=$("#fl");f.classList.remove("on");void f.offsetWidth;f.classList.add("on")}}
  if(el>=LIM)timeout()}
 function reveal(good){chip.textContent=Q[idx].p;chip.classList.add(good?"rg":"rr")}   // โชว์ชื่อเต็มที่ถูกต้อง
 function timeout(){drop();lock=true;bad++;score-=50;faces[Q[idx].o].classList.add("ok");reveal(false);sfx(false);hud();setTimeout(()=>{lock=false;next()},1400)}
@@ -104,6 +108,9 @@ function sfx(good){if(mute)return;try{AC=AC||new(window.AudioContext||window.web
  if(good){for(let k=0;k<6;k++)clap(t+k*.09+Math.random()*.03)}
  else{const o=AC.createOscillator(),g=AC.createGain();o.type="sawtooth";o.frequency.setValueAtTime(500,t);o.frequency.exponentialRampToValueAtTime(110,t+.45);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.5)}
  const u=new SpeechSynthesisUtterance(good?"Yes!":"No!");u.lang="en-US";u.rate=1.1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function beep(f,t,d,v){const o=AC.createOscillator(),g=AC.createGain();o.type="square";o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}
+function tsnd(n){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();const t=AC.currentTime,hi=n<=3;   // ตื๊ด–ติ๊ดสลับ ช่วง 3 วินาทีสุดท้ายสูงขึ้นและถี่ขึ้น
+ beep(n%2?(hi?1320:880):(hi?990:660),t,.13,.18);if(hi)beep(n%2?990:1320,t+.5,.1,.14)}catch(e){}}
 function shuffleFaces(){const old=faces.map(f=>f.getBoundingClientRect());shuf(faces.map((_,i)=>i)).forEach((p,k)=>faces[p].style.order=k);
  faces.forEach((f,i)=>{const n=f.getBoundingClientRect();f.style.transition="none";f.style.transform=`translate(${old[i].left-n.left}px,${old[i].top-n.top}px)`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transition="transform .45s,border-color .15s,background .15s";f.style.transform=""}))})}
@@ -112,11 +119,16 @@ function answer(i){drop();lock=true;const q=Q[idx],good=i==q.o;
  if(good){const sec=(Date.now()-t1)/1000;score+=100+Math.max(0,Math.round((LIM-sec)*4));ok++;faces[i].classList.add("ok")}
  else{bad++;score-=50;faces[i].classList.add("no");faces[q.o].classList.add("ok")}
  reveal(good);sfx(good);hud();setTimeout(()=>{lock=false;next()},good?1200:1400)}
-async function end(){clearInterval(tick);const sec=Math.round((Date.now()-t0)/1000);show(2);
- $("#rt").textContent="🎉 คุณทำได้ "+score+" คะแนน";$("#rs").innerHTML=`ตอบถูก ${ok} ข้อ ผิด ${bad} ข้อ จาก ${Q.length} ข้อ ใช้เวลา ${sec} วินาที<br>คะแนน = ถูกข้อละ 100 + โบนัสความเร็ว / ผิดหรือหมดเวลาข้อละ −50`;$("#bd").innerHTML="<li>กำลังบันทึก...</li>";
- try{await call("saveScore",{token:me.token,score,sec,ok,bad});const b=await call("getBoard");
-  $("#bd").innerHTML=b.slice(0,5).map((r,i)=>`<li><span>${i+1}. ${esc(r.nick)}</span><span>${r.score}</span></li>`).join("")||"<li>ยังไม่มีข้อมูล</li>"}
- catch(e){$("#bd").innerHTML="<li>บันทึกคะแนนไม่สำเร็จ</li>"}}
+async function end(){clearInterval(tick);const sec=Math.round((Date.now()-t0)/1000);show(2);saved=false;lastRes={score,sec,ok,bad};
+ $("#rt").textContent="🎉 คุณทำได้ "+score+" คะแนน";$("#rs").innerHTML=`ตอบถูก ${ok} ข้อ ผิดหรือหมดเวลา ${bad} ข้อ จาก ${Q.length} ข้อ ใช้เวลา ${sec} วินาที<br>คะแนน = ถูกข้อละ 100 + โบนัสความเร็ว / ผิดหรือหมดเวลาข้อละ −50`;send()}
+// บันทึกคะแนน แล้วโชว์ 5 อันดับก่อน จากนั้นค่อยแสดงปุ่ม (หน่วง 2 วินาที) ถ้าล้มเหลวมีปุ่มลองใหม่ ไม่ให้คะแนนหาย
+async function send(){$("#retry").classList.add("hid");$("#btns").classList.add("hid");$("#bd").innerHTML="<li>⏳ กำลังบันทึกคะแนน...</li>";
+ try{let b;if(!saved){const r=await call("saveScore",{token:me.token,...lastRes});if(!r)throw 0;saved=true;b=r.board}
+  if(!b)b=await call("getBoard");
+  $("#bd").innerHTML=b.slice(0,5).map((r,i)=>`<li class="${r.nick==me.nick?"me":""}"><span>${i+1}. ${esc(r.nick)}</span><span>${r.score}</span></li>`).join("")||"<li>ยังไม่มีข้อมูล</li>";
+  setTimeout(()=>$("#btns").classList.remove("hid"),2000)}
+ catch(e){$("#bd").innerHTML=saved?"<li>โหลดอันดับไม่สำเร็จ</li>":"<li>บันทึกคะแนนไม่สำเร็จ (เน็ตอาจหลุด)</li>";$("#retry").classList.remove("hid")}}
+function logout(){clearInterval(tick);stopCam();me=null;$("#code").value="";$("#pw").value="";$("#err").textContent="";try{speechSynthesis.cancel()}catch(e){}show(0)}
 // ---- โหมดกล้อง: ตรวจจับมือด้วย MediaPipe Hands ----
 let cam=false,lm=null,hands,busy=false,holding=false,wasPin=false,miss=0,gx=0,gy=0,rel=0,px=0,py=0,lostAt=0,dI=-1,dT=0,loops=0;const DWELL=1200;
 const E=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
@@ -170,5 +182,5 @@ const UA=navigator.userAgent,base=location.origin+location.pathname;
 if(/Line\//i.test(UA)&&!/openExternalBrowser=1/.test(location.search))location.replace(base+"?openExternalBrowser=1");
 if(/Line\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(UA))$("#warn").style.display="block";
 $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(base);toast("คัดลอกลิงก์แล้ว นำไปวางใน Chrome หรือ Safari")}catch(e){prompt("คัดลอกลิงก์นี้ไปเปิดใน Chrome หรือ Safari",base)}};
-$("#again").onclick=start;
+$("#again").onclick=start;$("#retry").onclick=send;$("#out").onclick=logout;
 </script></body></html>
