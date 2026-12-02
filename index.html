@@ -60,6 +60,8 @@ body.cam .hud,body.cam #hintTxt{text-shadow:0 1px 4px #000}
 .qb{display:flex;align-items:center;justify-content:center;border-radius:18px;background:#fff;color:#14532d;font-weight:900;font-size:clamp(34px,6vh,52px);border:5px solid transparent;transition:transform .15s,border-color .15s;box-shadow:0 4px 10px #0007}
 .qb.h{border-color:#facc15;transform:scale(1.04)}.qb.ok{background:#22c55e;color:#fff}.qb.no{background:#ef4444;color:#fff}
 .mine{background:#22c55e33;border-radius:10px;padding:8px}#qerr{color:#fecaca;text-align:center;min-height:20px}
+#qa .ex{display:block;font-weight:400;color:#fff;margin-top:4px}
+#qbtn.two{grid-template-rows:1fr}#qbtn.two .qb:nth-child(n+3){display:none}
 </style></head><body><video id="v" playsinline muted></video><canvas id="cv"></canvas><div id="find">🖐️ กำลังหามือของคุณ...</div><div id="toast"></div><div id="fl"></div><div id="load"><div class="sp"></div>กรุณารอ 5–6 วินาที<br>กำลังเชื่อมต่อเซิร์ฟเวอร์<br>และกรุณากด <b>"อนุญาต"</b><br>ให้เข้าถึงกล้องในโทรศัพท์</div><button id="mt">🔊</button>
 <div id="app">
 <div class="scr on" id="s0" style="justify-content:center"><h1>🎯 จับคู่ เซล – จังหวัด</h1><p class="sub">จีบนิ้วหยิบชื่อจังหวัด แล้วค้างบนเซลที่ดูแล</p>
@@ -76,7 +78,7 @@ body.cam .hud,body.cam #hintTxt{text-shadow:0 1px 4px #000}
 </div>
 <script>
 const DEMO_S=[["พี่น้อย","กรุงเทพชั้นใน,นนทบุรี,ปทุมธานี,นครปฐม (อ.เมือง)"],["เต้ย","กรุงเทพรอบนอก,สมุทรสาคร,สมุทรปราการ"],["อาท","ชลบุรี,ระยอง,ตราด,กาญจนบุรี"],["เงาะ","เชียงใหม่,เชียงราย,ลำปาง,น่าน"],["เล็ก","พิษณุโลก,นครสวรรค์,อยุธยา"],["เอก","โคราช,ขอนแก่น,อุดรธานี"],["ศาล","อุบลราชธานี,สกลนคร,ร้อยเอ็ด"],["แดง","ภูเก็ต,กระบี่,สุราษฎร์ธานี"],["เกม","สงขลา,ตรัง,ยะลา"]];
-const DEMO={getSales:()=>DEMO_S.map(s=>({nick:s[0],prov:s[1].split(","),img:""})),login:(c,p)=>c?{code:c,nick:c,token:"x"}:null,saveScore:()=>({ok:1,board:[{nick:"Test",score:999}]}),getBoard:()=>[],getQuiz:()=>[{id:"Q001",lv:"ม.1",subj:"วิทยาศาสตร์",q:"หน่วยพื้นฐานที่เล็กที่สุดของสิ่งมีชีวิตคือข้อใด?",c:["เนื้อเยื่อ","อวัยวะ","เซลล์","ระบบอวัยวะ"],a:2},{id:"Q051",lv:"ม.2",subj:"คณิตศาสตร์",q:"รูปสามเหลี่ยมมุมฉากมีด้านประกอบมุมฉากยาว 3 และ 4 หน่วย ด้านตรงข้ามมุมฉากยาวเท่าใด?",c:["6 หน่วย","5 หน่วย","7 หน่วย","12 หน่วย"],a:1},{id:"Q101",lv:"ม.3",subj:"คณิตศาสตร์",q:"อสมการ 2x - 4 > 6 มีคำตอบตรงกับข้อใด?",c:["x > 1","x < 5","x > 10","x > 5"],a:3}]};
+const DEMO={getSales:()=>DEMO_S.map(s=>({nick:s[0],prov:s[1].split(","),img:""})),login:(c,p)=>c?{code:c,nick:c,token:"x"}:null,saveScore:()=>({ok:1,board:[{nick:"Test",score:999}]}),getBoard:()=>[],getQuiz:()=>[{id:"Q001",lv:"ม.1",subj:"วิทยาศาสตร์",q:"หน่วยพื้นฐานที่เล็กที่สุดของสิ่งมีชีวิตคือข้อใด?",c:["เนื้อเยื่อ","อวัยวะ","เซลล์","ระบบอวัยวะ"],a:2,tl:17,pen:50},{id:"Q051",lv:"ม.2",subj:"คณิตศาสตร์",q:"รูปสามเหลี่ยมมุมฉากมีด้านประกอบมุมฉากยาว 3 และ 4 หน่วย ด้านตรงข้ามมุมฉากยาวเท่าใด?",c:["6 หน่วย","5 หน่วย","7 หน่วย","12 หน่วย"],a:1,tl:17,pen:50},{id:"F001",lv:"ขำขัน",subj:"จริงหรือมั่ว",q:"ปลาทองมีความจำแค่ 3 วินาที จริงหรือมั่ว?",c:["จริง","มั่ว"],a:1,e:"มั่วครับ ปลาทองจำได้นานกว่านั้นมาก ฝึกให้จำเวลาให้อาหารได้ด้วย",tl:12,pen:100},{id:"F002",lv:"ขำขัน",subj:"ปริศนาคำทาย",q:"อะไรเอ่ย มีฟันแต่กัดไม่ได้?",c:["ตุ๊กตายิ้มแฉ่ง","หวี"],a:1,e:"หวีครับ มีซี่ฟันไว้สางผม",tl:12,pen:100},{id:"F003",lv:"ขำขัน",subj:"ชีวิตวัยทำงาน",q:"เช้าวันจันทร์ ความคิดแรกของคนส่วนใหญ่คืออะไร?",c:["ใกล้วันศุกร์หรือยัง","วันนี้จะเป็นวันที่ดีมาก"],a:0,e:"ความจริงใจที่สุดของสัปดาห์เลยครับ",tl:12,pen:100}]};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
 const gs=window.google&&google.script&&google.script.run;
 const API="https://script.google.com/macros/s/AKfycby1dxK2D46C0Vu9bJMCnJkpj5wzQbJPZSqo697Z2RLmHXvlzHesECITHhoM9OQWYvdF/exec";// ถ้าโฮสต์หน้านี้นอก Apps Script ให้วาง URL เว็บแอป (ลงท้าย /exec) ในเครื่องหมายคำพูด
@@ -132,17 +134,17 @@ function answer(i){drop();lock=true;const q=Q[idx],good=i==q.o;
  if(good){const sec=(Date.now()-t1)/1000;score+=100+Math.max(0,Math.round((LIM-sec)*4));ok++;faces[i].classList.add("ok")}
  else{bad++;score-=50;faces[i].classList.add("no");faces[q.o].classList.add("ok")}
  reveal(good);sfx(good);hud();setTimeout(()=>{lock=false;next()},good?1200:1400)}
-// ---------- ด่านคำถามวิทย์–คณิต ----------
-const QHOLD=500;let QZ=null,qzP=null,qi=0,qs=0,qok=0,qbad=0,qsec=0,qlock=true,qNeed=true,qI=-1,qT=0,qt1=0,QTLIM=8,qbs=[],ms=0,secM=0,qids=[];
+// ---------- ด่านตอบคำถาม 5 ข้อ (ข้อ 1-2 วิทย์–คณิต 17 วิ −50 | ข้อ 3-5 ขำขัน 12 วิ −100) เวลา/คะแนนที่หักมากับคำถามจาก Apps Script ----------
+const QHOLD=500;let QZ=null,qzP=null,qi=0,qs=0,qok=0,qbad=0,qsec=0,qlock=true,qNeed=true,qI=-1,qT=0,qt1=0,QTL=17,QPEN=50,qbs=[],ms=0,secM=0,qids=[];
 const loadQz=()=>{qzP=call("getQuiz",me.token).then(r=>QZ=Array.isArray(r)?r:null).catch(()=>QZ=null);return qzP};
-// จบเกมจับคู่: โชว์คะแนนจับคู่ + กติกาด่านคำถาม (ยังไม่โชว์อันดับ) เวลาต่อข้อขึ้นกับคะแนนจับคู่: <1,200 = 8 วิ, ≥1,200 = 12 วิ
-function end(){clearInterval(tick);secM=Math.round((Date.now()-t0)/1000);ms=score;QTLIM=ms>=1200?12:8;show(2);
+// จบเกมจับคู่: โชว์คะแนนจับคู่ + กติกาด่านคำถาม (ยังไม่โชว์อันดับ)
+function end(){clearInterval(tick);secM=Math.round((Date.now()-t0)/1000);ms=score;show(2);
  $("#rt").textContent="🎉 จับคู่ได้ "+ms+" คะแนน";
  $("#rs").innerHTML=`ตอบถูก ${ok} ข้อ ผิดหรือหมดเวลา ${bad} ข้อ จาก ${Q.length} ข้อ ใช้เวลา ${secM} วินาที`;
- $("#qr").innerHTML=`<p><b>🧪 ด่านต่อไป: ตอบคำถามวิทย์–คณิต</b><br>มี <b>3 คำถาม</b> (ม.1 ม.2 ม.3 อย่างละ 1 ข้อ) จีบนิ้วค้างบนปุ่ม <b>A B C D</b> เพื่อตอบ</p>
-<p>⏱ คะแนนจับคู่ <b>ต่ำกว่า 1,200</b> มีเวลา <b>8 วินาที</b> ต่อข้อ<br>คะแนน <b>1,200 ขึ้นไป</b> มีเวลา <b>12 วินาที</b> ต่อข้อ</p>
-<p class="mine">👉 คะแนนจับคู่ของคุณ <b>${ms}</b> คะแนน คุณมีเวลา <b>${QTLIM} วินาที</b> ต่อข้อ</p>
-<p>✅ ถูก <b>+100</b> คะแนน ❌ ผิดหรือหมดเวลา <b>−50</b> คะแนน (ไม่มีโบนัสความเร็ว) หลังตอบจะเฉลยทันที</p>`;
+ $("#qr").innerHTML=`<p><b>🧪 ด่านต่อไป: ตอบคำถาม 5 ข้อ</b><br>ข้อ 1–2 วิทย์–คณิต (ม.1, ม.2) ข้อ 3–5 คำถามขำขัน จีบนิ้วค้างบนปุ่ม <b>A B C D</b> เพื่อตอบ (ข้อขำขันมี 2 ตัวเลือก คือ A กับ B)</p>
+<p>🔬 <b>ข้อ 1–2 วิทย์–คณิต:</b> เวลา <b>17 วินาที</b> ต่อข้อ ถูก <b>+100</b> ผิดหรือหมดเวลา <b>−50</b></p>
+<p>😄 <b>ข้อ 3–5 ขำขัน:</b> เวลา <b>12 วินาที</b> ต่อข้อ ถูก <b>+100</b> ผิดหรือหมดเวลา <b>−100</b></p>
+<p>หลังตอบจะเฉลยทันที เหลือ 6 วินาทีสุดท้ายมีเสียงนาฬิกาเตือน</p>`;
  $("#qerr").textContent="";$("#goq").textContent="เข้าสู่เกมคำถาม";$("#goq").disabled=false}
 async function goQuiz(){const b=$("#goq");b.disabled=true;$("#qerr").textContent="";
  if(!QZ){b.textContent="⏳ กำลังโหลดคำถาม...";await(qzP||loadQz());if(!QZ)await loadQz()}
@@ -150,27 +152,29 @@ async function goQuiz(){const b=$("#goq");b.disabled=true;$("#qerr").textContent
  if(!QZ)return $("#qerr").textContent="โหลดคำถามไม่สำเร็จ กรุณากดอีกครั้ง";
  if(!QZ.length){qs=qok=qbad=qsec=0;qids=[];return finish()}
  startQuiz()}
-function startQuiz(){qi=qs=qok=qbad=qsec=0;qids=QZ.map(x=>x.id);qbs=[...document.querySelectorAll(".qb")];qI=-1;show(4);showQ();clearInterval(tick);tick=setInterval(qtk,100)}
-function showQ(){const c=QZ[qi];qlock=false;qNeed=true;qI=-1;qt1=Date.now();lastSec=99;
- $("#qlv").textContent=c.lv+" · "+c.subj;$("#qq").textContent=c.q;
+function startQuiz(){qi=qs=qok=qbad=qsec=0;qids=QZ.map(x=>x.id);qbs=[];qI=-1;show(4);showQ();clearInterval(tick);tick=setInterval(qtk,100)}
+function showQ(){const c=QZ[qi],all=[...document.querySelectorAll(".qb")];qlock=false;qNeed=true;qI=-1;qt1=Date.now();lastSec=99;QTL=c.tl||17;QPEN=c.pen||50;
+ all.forEach(b=>b.className="qb");qbs=all.slice(0,c.c.length);$("#qbtn").classList.toggle("two",c.c.length==2);   // ข้อ 2 ช้อยส์ โชว์ปุ่ม A B ใหญ่
+ $("#qlv").textContent=c.lv+" · "+c.subj+"  |  ถูก +100 ผิด −"+QPEN;$("#qq").textContent=c.q;
  $("#qch").innerHTML=c.c.map((t,i)=>`<div id="qc${i}"><b>${"ABCD"[i]}</b><span>${esc(t)}</span></div>`).join("");
- qbs.forEach(b=>b.className="qb");$("#qa").textContent="";$("#qa").className="";
+ $("#qa").textContent="";$("#qa").className="";
  $("#qsc").textContent="⭐ "+qs;$("#qpg").textContent="ข้อ "+(qi+1)+"/"+QZ.length;qtk()}
 // ตัวนับเวลาต่อข้อ: เหลือ ≤6 วินาทีมีเสียงนาฬิกา ≤5 ขอบจอกะพริบแดง
-function qtk(){if(qlock)return;const el=(Date.now()-qt1)/1000,left=Math.max(0,QTLIM-el),n=Math.ceil(left),b=$("#qtbi"),tm=$("#qtm");
- b.style.width=(left/QTLIM*100)+"%";b.style.background=left<=5?"#ef4444":"#22c55e";tm.textContent="⏱ "+n;tm.classList.toggle("lo",left<=5);
+function qtk(){if(qlock)return;const el=(Date.now()-qt1)/1000,left=Math.max(0,QTL-el),n=Math.ceil(left),b=$("#qtbi"),tm=$("#qtm");
+ b.style.width=(left/QTL*100)+"%";b.style.background=left<=5?"#ef4444":"#22c55e";tm.textContent="⏱ "+n;tm.classList.toggle("lo",left<=5);
  if(n<=6&&n>=1&&n<lastSec){lastSec=n;tsnd(n);tm.classList.remove("pop");void tm.offsetWidth;tm.classList.add("pop");
   if(n<=5){const f=$("#fl");f.classList.remove("on");void f.offsetWidth;f.classList.add("on")}}
- if(el>=QTLIM)qdone(-1)}
-// ตอบ (i = 0-3) หรือหมดเวลา (i = -1): ถูก +100 ผิด/หมดเวลา −50 แล้วเฉลย
+ if(el>=QTL)qdone(-1)}
+// ตอบ (i = 0-3) หรือหมดเวลา (i = -1): ถูก +100 ผิด/หมดเวลา หักตามข้อ (−50 หรือ −100) แล้วเฉลย + คำอธิบาย
 function qdone(i){if(qlock)return;qlock=true;qI=-1;qbs.forEach(b=>b.classList.remove("h"));const c=QZ[qi],good=i==c.a;
- qsec+=Math.min(QTLIM,(Date.now()-qt1)/1000);
- if(good){qs+=100;qok++}else{qs-=50;qbad++}
+ qsec+=Math.min(QTL,(Date.now()-qt1)/1000);
+ if(good){qs+=100;qok++}else{qs-=QPEN;qbad++}
  qbs[c.a].classList.add("ok");$("#qc"+c.a).classList.add("ok");
  if(i>=0&&!good){qbs[i].classList.add("no");$("#qc"+i).classList.add("no")}
  const qa=$("#qa");qa.className=good?"g":"b";
- qa.textContent=(good?"✅ ถูกต้อง! +100":(i<0?"⏰ หมดเวลา! −50":"❌ ผิด −50"))+" เฉลย: "+"ABCD"[c.a]+". "+c.c[c.a];
- sfx(good);$("#qsc").textContent="⭐ "+qs;setTimeout(()=>{qi++;qi>=QZ.length?finish():showQ()},good?1800:2400)}
+ qa.innerHTML=esc((good?"✅ ถูกต้อง! +100":(i<0?"⏰ หมดเวลา! −"+QPEN:"❌ ผิด −"+QPEN))+" เฉลย: "+"ABCD"[c.a]+". "+c.c[c.a])+(c.e?'<span class="ex">💡 '+esc(c.e)+'</span>':"");
+ sfx(good);$("#qsc").textContent="⭐ "+qs;
+ setTimeout(()=>{qi++;qi>=QZ.length?finish():showQ()},(good?1800:2400)+Math.min(2800,(c.e?c.e.length:0)*35))}   // มีคำอธิบายยาว ค้างนานขึ้นให้อ่านทัน
 const qhit=(x,y)=>qbs.findIndex(b=>{const r=b.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom});
 // จีบนิ้วค้างบนปุ่มครึ่งวินาทีจึงถือว่าตอบ และต้องปล่อยนิ้วก่อนแล้วจีบใหม่ในแต่ละข้อ (กันตอบพลาดจากข้อก่อน)
 function qhandle(pin,x,y){const h=qlock?-1:qhit(x,y);qbs.forEach((b,i)=>b.classList.toggle("h",i==h));
@@ -184,7 +188,7 @@ function qcursor(g,x,y){const h=qlock?-1:qhit(x,y);let col="#38bdf8",dash=[];if(
 function finish(){clearInterval(tick);show(5);saved=false;const tot=ms+qs,sec=Math.round(secM+qsec);
  lastRes={ms,qs,sec,ok,bad,qok,qbad,qids};
  $("#ft").textContent="🎉 คะแนนรวม "+tot+" คะแนน";
- $("#fs").innerHTML=`จับคู่ ${ms} + วิทย์–คณิต ${qs} = <b>${tot}</b><br>วิทย์–คณิต ถูก ${qok} ข้อ ผิดหรือหมดเวลา ${qbad} ข้อ | ใช้เวลารวม ${sec} วินาที`;send()}
+ $("#fs").innerHTML=`จับคู่ ${ms} + ตอบคำถาม ${qs} = <b>${tot}</b><br>ตอบคำถาม ถูก ${qok} ข้อ ผิดหรือหมดเวลา ${qbad} ข้อ จาก ${qids.length} ข้อ | ใช้เวลารวม ${sec} วินาที`;send()}
 // บันทึกคะแนน แล้วโชว์ 5 อันดับก่อน จากนั้นค่อยแสดงปุ่ม (หน่วง 2 วินาที) ถ้าล้มเหลวมีปุ่มลองใหม่ ไม่ให้คะแนนหาย
 async function send(){$("#retry").classList.add("hid");$("#btns").classList.add("hid");$("#bd").innerHTML="<li>⏳ กำลังบันทึกคะแนน...</li>";
  try{let b;if(!saved){const r=await call("saveScore",{token:me.token,...lastRes});if(!r)throw 0;saved=true;b=r.board}
